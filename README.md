@@ -305,7 +305,7 @@ where $N = 512$ samples and $N_\Delta$ represents the total number of sign chang
 #### 3. Hjorth Mobility
 Represents the mean frequency of the signal:
 
-$$\text{Mobility} = \sqrt{\frac{\operatorname{Var}(x'(t))}{\operatorname{Var}(x(t))}}$$
+$$\text{Mobility} = \sqrt{\frac{\mathrm{Var}(x'(t))}{\mathrm{Var}(x(t))}}$$
 
 ---
 
