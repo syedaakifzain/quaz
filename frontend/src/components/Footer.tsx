@@ -59,7 +59,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm text-slate-800">
               <li className="flex justify-between">
                 <span><b>Model Version:</b></span>
-                <span className="font-mono font-bold text-slate-900">VQC v1.3.0</span>
+                <span className="font-mono font-bold text-slate-900">VQC v2.1.0</span>
               </li>
 
               <li className="flex justify-between">
@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
               <li className="flex justify-between">
                 <span><b>Feature Extraction:</b></span>
                 <span className="font-mono font-bold text-slate-900">
-                  Wavelet + Statistical Features (20-Dim)
+                  Wavelet + Statistical Features (621-Dim)
                 </span>
               </li>
 

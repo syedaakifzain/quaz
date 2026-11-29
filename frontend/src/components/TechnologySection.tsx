@@ -73,7 +73,7 @@ export const TechnologySection: React.FC = () => {
                   <Cpu className="w-4 h-4 text-sky-600" />
                   <h3 className="text-sm font-semibold text-slate-900">4-Qubit Variational Quantum Circuit</h3>
                 </div>
-                <span className="text-xs font-mono text-slate-500">v1.3.0 Architecture</span>
+                <span className="text-xs font-mono text-slate-500">v2.1.0 Architecture</span>
               </div>
 
               {/* Minimalist Circuit Diagram */}

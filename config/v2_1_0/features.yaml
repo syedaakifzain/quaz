@@ -1,0 +1,24 @@
+version: "2.1.0"
+
+dataset:
+  format: "npz"
+  feature_count: 621
+  channel_count: 23
+  recordings_expected: 645
+  windows_expected: 7760
+  sampling_frequency: 256
+
+features:
+  source: "pre_extracted"
+  scaling: "standard"
+  dimensionality_reduction: "pca"
+
+evaluation:
+  method: "nested_loso"
+  outer_groups: 23
+  random_seed: 42
+
+reproducibility:
+  strict_schema_validation: true
+  reject_non_finite_values: true
+  preserve_patient_groups: true

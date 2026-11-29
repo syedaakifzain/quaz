@@ -60,7 +60,8 @@ def parse_summary_file(summary_path: Path) -> SubjectAnnotations:
         SubjectAnnotations with seizure intervals for each EDF listed.
 
     Raises:
-        AnnotationParseError: If the file cannot be parsed.
+        AnnotationParseError: If the file cannot be parsed, contains missing seizure
+            counts, invalid interval bounds, mismatched intervals, or duplicate entries.
     """
     if not summary_path.exists():
         raise AnnotationParseError(f"Summary file not found: {summary_path}")
@@ -102,15 +103,21 @@ def parse_summary_file(summary_path: Path) -> SubjectAnnotations:
             continue
         file_name = fname_match.group(1).strip()
 
+        if file_name in file_annotations:
+            raise AnnotationParseError(
+                f"Duplicate file entry '{file_name}' found in {summary_path.name}."
+            )
+
         n_seizures_match = re.search(
             r"Number of Seizures in File:\s*(\d+)", block
         )
-        num_seizures = int(n_seizures_match.group(1)) if n_seizures_match else 0
+        if not n_seizures_match:
+            raise AnnotationParseError(
+                f"Missing 'Number of Seizures in File' field for {file_name} in {summary_path.name}."
+            )
+        num_seizures = int(n_seizures_match.group(1))
 
-        intervals: list[SeizureInterval] = []
         # Find all seizure start/end pairs
-        # The pattern handles both "Seizure Start Time:" and
-        # "Seizure N Start Time:" variants used in some subjects.
         starts = re.findall(
             r"Seizure(?:\s+\d+)?\s+Start\s+Time:\s*(\d+)\s*seconds", block
         )
@@ -119,22 +126,26 @@ def parse_summary_file(summary_path: Path) -> SubjectAnnotations:
         )
 
         if len(starts) != len(ends):
-            logger.warning(
-                "Mismatched seizure start/end counts in %s for %s "
-                "(starts=%d, ends=%d). Skipping mismatched pairs.",
-                summary_path.name, file_name, len(starts), len(ends),
+            raise AnnotationParseError(
+                f"Mismatched seizure start/end counts in {summary_path.name} for {file_name} "
+                f"(starts={len(starts)}, ends={len(ends)})."
             )
 
-        for s, e in zip(starts, ends):
-            intervals.append(SeizureInterval(
-                start_seconds=float(s),
-                end_seconds=float(e),
-            ))
+        intervals: list[SeizureInterval] = []
+        for s_str, e_str in zip(starts, ends):
+            s_val = float(s_str)
+            e_val = float(e_str)
+            if s_val >= e_val:
+                raise AnnotationParseError(
+                    f"Invalid seizure interval in {summary_path.name} for {file_name}: "
+                    f"start ({s_val}s) >= end ({e_val}s)."
+                )
+            intervals.append(SeizureInterval(start_seconds=s_val, end_seconds=e_val))
 
         if len(intervals) != num_seizures:
-            logger.warning(
-                "Expected %d seizures for %s but parsed %d intervals.",
-                num_seizures, file_name, len(intervals),
+            raise AnnotationParseError(
+                f"Expected {num_seizures} seizures for {file_name} in {summary_path.name} "
+                f"but parsed {len(intervals)} intervals."
             )
 
         file_annotations[file_name] = FileAnnotation(
@@ -169,15 +180,17 @@ def get_seizure_intervals(
         edf_filename: Basename of the EDF file (e.g. ``chb01_03.edf``).
 
     Returns:
-        List of SeizureInterval. Empty if no seizures or file not annotated.
+        List of SeizureInterval. Empty if no seizures in file.
+
+    Raises:
+        AnnotationParseError: If file is absent from summary annotations.
     """
     fa = subject_annotations.file_annotations.get(edf_filename)
     if fa is None:
-        logger.debug(
-            "No annotation entry found for %s in subject %s — treating as non-seizure.",
-            edf_filename, subject_annotations.subject_id,
+        raise AnnotationParseError(
+            f"Recording '{edf_filename}' is absent from annotations for subject "
+            f"'{subject_annotations.subject_id}'. Missing annotations must not be defaulted to zero."
         )
-        return []
     return fa.seizure_intervals
 
 

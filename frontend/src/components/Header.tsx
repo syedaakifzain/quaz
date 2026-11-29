@@ -23,7 +23,7 @@ export const Header: React.FC<HeaderProps> = ({ health, isHealthLoading, onNavig
                 Quantum EEG
               </span>
               <span className="text-[11px] font-mono font-medium text-slate-300 bg-[#1b2d40] px-1.5 py-0.5 rounded border border-[#334e68]">
-                v1.3.0
+                v2.1.0
               </span>
             </div>
           </a>

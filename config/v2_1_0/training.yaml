@@ -1,0 +1,31 @@
+version: "2.1.0"
+
+dataset:
+  path: "data/v2_1_0"
+  format: "npz"
+  metadata_file: "patient_split_full_v2.json"
+
+evaluation:
+  strategy: "nested_loso"
+  outer_split: "leave_one_patient_group_out"
+  inner_split: "leave_one_patient_group_out"
+  random_seed: 42
+
+preprocessing:
+  scaler: "standard"
+  pca_components: [4, 8, 16]
+  fit_on_training_data_only: true
+
+quantum_model:
+  classifier: "VQC"
+  feature_map: "ZZFeatureMap"
+  ansatz: "RealAmplitudes"
+  optimizer: "COBYLA"
+  max_iterations: 200
+  random_seed: 42
+
+artifacts:
+  output_directory: "models/v2_1_0"
+  save_fold_checkpoints: true
+  save_fold_metrics: true
+  save_production_model: true
