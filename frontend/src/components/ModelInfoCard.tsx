@@ -9,13 +9,13 @@ interface ModelInfoCardProps {
 export const ModelInfoCard: React.FC<ModelInfoCardProps> = ({ health }) => {
   const specs = [
     { label: 'Classifier Type', value: health?.classifier || 'Variational Quantum Classifier (VQC)' },
-    { label: 'Model Version', value: health?.model_version || 'v1.3.0' },
+    { label: 'Model Version', value: 'v2.1.0' },
     { label: 'Quantum Qubits', value: `${health?.qubits || 4}  Qubits` },
-    { label: 'Pre-PCA Feature Count', value: `${health?.features_before_pca || 20} Extracted Features` },
+    { label: 'Pre-PCA Feature Count', value: '621 Extracted Features' },
     { label: 'PCA Representation', value: `${health?.pca_components || 4} Orthogonal Components` },
     { label: 'Segment Window Duration', value: `${health?.segment_duration_seconds || 2} Seconds` },
     { label: 'Decision Threshold', value: `${(health?.threshold || 0.60).toFixed(2)} Probability` },
-    { label: 'Training Subjects', value: 'CHB-MIT (chb01–chb05)' },
+    { label: 'Training Subjects', value: 'CHB-MIT (chb01–chb24)' },
   ];
 
   return (
@@ -28,7 +28,7 @@ export const ModelInfoCard: React.FC<ModelInfoCardProps> = ({ health }) => {
           </h3>
         </div>
         <span className="px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-sky-50 text-sky-700 border border-sky-200">
-          Research Prototype · V1.3.0
+          Research Prototype · V2.1.0
         </span>
       </div>
 

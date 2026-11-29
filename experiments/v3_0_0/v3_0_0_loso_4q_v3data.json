@@ -1,0 +1,81 @@
+{
+  "experiment_id": "v3_0_0_loso_4q_v3data",
+  "version": "3.0.0",
+  "created_at": "2026-11-20T13:24:28.275375",
+  "status": "RUNNING",
+  "config": {
+    "version": "3.0.0",
+    "random_seed": 42,
+    "dataset": {
+      "features_dir": "features_23ch_621_v3_0_0",
+      "metadata_file": "features_23ch_621_v3_0_0/dataset_metadata.json",
+      "expected_features": 621,
+      "expected_patients": 5,
+      "format": "npz"
+    },
+    "feature_extraction": {
+      "channels": 23,
+      "segment_duration_seconds": 2,
+      "filter_low_hz": 0.5,
+      "filter_high_hz": 40.0,
+      "sampling_frequency": 256,
+      "wavelet_name": "db4",
+      "wavelet_level": 5,
+      "features_per_channel": 27,
+      "total_features": 621
+    },
+    "preprocessing": {
+      "scaler": "standard",
+      "pca_components": 4,
+      "fit_on_training_data_only": true
+    },
+    "quantum_model": {
+      "num_qubits": 4,
+      "feature_map": "ZZFeatureMap",
+      "feature_map_reps": 2,
+      "ansatz": "RealAmplitudes",
+      "ansatz_reps": 3,
+      "entanglement": "full",
+      "optimizer": "COBYLA",
+      "max_iterations": 40,
+      "random_seed": 42,
+      "backend": "statevector"
+    },
+    "classical_baselines": {
+      "logistic_regression": true,
+      "svm": true,
+      "random_forest": true
+    },
+    "evaluation": {
+      "strategy": "patient_loso",
+      "held_out_patients": [],
+      "random_seed": 42
+    },
+    "balancing": {
+      "strategy": "undersample_majority",
+      "random_seed": 42,
+      "ratio": 1.0
+    },
+    "training": {
+      "max_outer_folds": null,
+      "checkpoint_every_n_iterations": 10
+    },
+    "artifacts": {
+      "output_dir": "models/v3_0_0",
+      "checkpoint_dir": "checkpoints/v3_0_0",
+      "experiments_dir": "experiments/v3_0_0",
+      "reports_dir": "reports/v3_0_0"
+    }
+  },
+  "runs": [
+    {
+      "timestamp": "2026-11-20T13:24:28.294702",
+      "event": "RUN_STARTED",
+      "resume": false,
+      "completed_folds": []
+    }
+  ],
+  "fold_results": [],
+  "final_metrics": {},
+  "last_updated": "2026-11-20T13:24:28.294710"
+}

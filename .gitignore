@@ -152,3 +152,28 @@ generate_report.py
 
 # Internal AI/development prompt
 \# MASTER PROMPT — GENERATE COMPLETE.txt
+
+
+# ============================================================
+# Quantum EEG v2.1.0 — Local Dataset and Experiment Outputs
+# ============================================================
+
+# Pre-extracted EEG feature datasets
+*.npz
+features_23ch_621/
+features_23ch_621_v3_0_0/
+
+# Raw and staging datasets
+data/raw/
+data/staging/
+data/*.zip
+
+# Scratch audit and review text files
+*_review.txt
+*_audit.txt
+*.backup*
+
+# v2.1.0 local experiment outputs
+models/v2_1_0/checkpoints/
+models/v2_1_0/fold_results/
+models/v2_1_0/production/

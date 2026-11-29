@@ -1,0 +1,1042 @@
+﻿{
+  "experiment_id": "v3_0_0_loso_4q",
+  "version": "3.0.0",
+  "created_at": "2026-11-05T15:30:42.157744",
+  "status": "RUNNING",
+  "config": {
+    "version": "3.0.0",
+    "random_seed": 42,
+    "dataset": {
+      "features_dir": "features_23ch_621_v3_0_0",
+      "metadata_file": "features_23ch_621_v3_0_0/dataset_metadata.json",
+      "expected_features": 621,
+      "expected_patients": 5,
+      "format": "npz"
+    },
+    "feature_extraction": {
+      "channels": 23,
+      "segment_duration_seconds": 2,
+      "filter_low_hz": 0.5,
+      "filter_high_hz": 40.0,
+      "sampling_frequency": 256,
+      "wavelet_name": "db4",
+      "wavelet_level": 5,
+      "features_per_channel": 27,
+      "total_features": 621
+    },
+    "preprocessing": {
+      "scaler": "standard",
+      "pca_components": 4,
+      "fit_on_training_data_only": true
+    },
+    "quantum_model": {
+      "num_qubits": 4,
+      "feature_map": "ZZFeatureMap",
+      "feature_map_reps": 2,
+      "ansatz": "RealAmplitudes",
+      "ansatz_reps": 3,
+      "entanglement": "full",
+      "optimizer": "COBYLA",
+      "max_iterations": 40,
+      "random_seed": 42,
+      "backend": "statevector"
+    },
+    "classical_baselines": {
+      "logistic_regression": true,
+      "svm": true,
+      "random_forest": true
+    },
+    "evaluation": {
+      "strategy": "patient_loso",
+      "held_out_patients": [],
+      "random_seed": 42
+    },
+    "balancing": {
+      "strategy": "undersample_majority",
+      "random_seed": 42,
+      "ratio": 1.0
+    },
+    "training": {
+      "max_outer_folds": null,
+      "checkpoint_every_n_iterations": 10
+    },
+    "artifacts": {
+      "output_dir": "models/v3_0_0",
+      "checkpoint_dir": "checkpoints/v3_0_0",
+      "experiments_dir": "experiments/v3_0_0",
+      "reports_dir": "reports/v3_0_0"
+    }
+  },
+  "runs": [
+    {
+      "timestamp": "2026-11-05T15:32:13.298292",
+      "event": "RUN_STARTED",
+      "resume": false,
+      "completed_folds": []
+    },
+    {
+      "timestamp": "2026-11-05T15:33:23.431031",
+      "event": "RUN_STARTED",
+      "resume": true,
+      "completed_folds": [
+        0
+      ]
+    },
+    {
+      "timestamp": "2026-11-05T15:35:09.338812",
+      "event": "COMPLETED"
+    },
+    {
+      "timestamp": "2026-11-11T17:02:06.517969",
+      "event": "RUN_STARTED",
+      "resume": false,
+      "completed_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "timestamp": "2026-11-11T17:13:56.708832",
+      "event": "COMPLETED"
+    },
+    {
+      "timestamp": "2026-11-20T13:19:32.814975",
+      "event": "RUN_STARTED",
+      "resume": true,
+      "completed_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "fold_results": [
+    {
+      "fold_index": 0,
+      "test_patient": "chb01",
+      "metrics": {
+        "model_name": "VQC",
+        "fold_index": 0,
+        "test_patient": "chb01",
+        "accuracy": 0.6,
+        "sensitivity": 0.35,
+        "specificity": 0.725,
+        "precision": 0.3888888888888889,
+        "f1_score": 0.36842105263157887,
+        "roc_auc": 0.54125,
+        "pr_auc": 0.4081212441615819,
+        "confusion_matrix": [
+          [
+            58,
+            22
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "n_test": 120,
+        "n_seizure": 40,
+        "n_non_seizure": 80,
+        "training_time_sec": 41.150672299962025,
+        "inference_latency_ms": 4.492128333367873,
+        "threshold": 0.5
+      },
+      "timestamp": "2026-11-05T15:34:06.379924"
+    },
+    {
+      "fold_index": 0,
+      "test_patient": "chb01",
+      "metrics": {
+        "model_name": "VQC",
+        "fold_index": 0,
+        "test_patient": "chb01",
+        "accuracy": 0.35,
+        "sensitivity": 0.55,
+        "specificity": 0.25,
+        "precision": 0.2682926829268293,
+        "f1_score": 0.36065573770491804,
+        "roc_auc": 0.32375,
+        "pr_auc": 0.26022126382414146,
+        "confusion_matrix": [
+          [
+            20,
+            60
+          ],
+          [
+            18,
+            22
+          ]
+        ],
+        "n_test": 120,
+        "n_seizure": 40,
+        "n_non_seizure": 80,
+        "training_time_sec": 58.46973979996983,
+        "inference_latency_ms": 10.576119999556491,
+        "threshold": 0.5
+      },
+      "timestamp": "2026-11-11T17:03:07.895536"
+    },
+    {
+      "fold_index": 1,
+      "test_patient": "chb02",
+      "metrics": {
+        "model_name": "VQC",
+        "fold_index": 1,
+        "test_patient": "chb02",
+        "accuracy": 0.5333333333333333,
+        "sensitivity": 0.5365853658536586,
+        "specificity": 0.5263157894736842,
+        "precision": 0.7096774193548387,
+        "f1_score": 0.6111111111111112,
+        "roc_auc": 0.5956354300385109,
+        "pr_auc": 0.7543237863740315,
+        "confusion_matrix": [
+          [
+            10,
+            9
+          ],
+          [
+            19,
+            22
+          ]
+        ],
+        "n_test": 60,
+        "n_seizure": 41,
+        "n_non_seizure": 19,
+        "training_time_sec": 130.22891679999884,
+        "inference_latency_ms": 2.9296633341194442,
+        "threshold": 0.5
+      },
+      "timestamp": "2026-11-11T17:05:18.511366"
+    },
+    {
+      "fold_index": 2,
+      "test_patient": "chb03",
+      "metrics": {
+        "model_name": "VQC",
+        "fold_index": 2,
+        "test_patient": "chb03",
+        "accuracy": 0.6833333333333333,
+        "sensitivity": 0.8076923076923077,
+        "specificity": 0.5882352941176471,
+        "precision": 0.6,
+        "f1_score": 0.6885245901639345,
+        "roc_auc": 0.8133484162895928,
+        "pr_auc": 0.8128637408129942,
+        "confusion_matrix": [
+          [
+            20,
+            14
+          ],
+          [
+            5,
+            21
+          ]
+        ],
+        "n_test": 60,
+        "n_seizure": 26,
+        "n_non_seizure": 34,
+        "training_time_sec": 123.75409519998357,
+        "inference_latency_ms": 10.594406665768474,
+        "threshold": 0.5
+      },
+      "timestamp": "2026-11-11T17:07:23.660852"
+    },
+    {
+      "fold_index": 3,
+      "test_patient": "chb04",
+      "metrics": {
+        "model_name": "VQC",
+        "fold_index": 3,
+        "test_patient": "chb04",
+        "accuracy": 0.43333333333333335,
+        "sensitivity": 0.52,
+        "specificity": 0.37142857142857144,
+        "precision": 0.37142857142857144,
+        "f1_score": 0.43333333333333335,
+        "roc_auc": 0.3451428571428572,
+        "pr_auc": 0.33892345684861136,
+        "confusion_matrix": [
+          [
+            13,
+            22
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "n_test": 60,
+        "n_seizure": 25,
+        "n_non_seizure": 35,
+        "training_time_sec": 134.32797580002807,
+        "inference_latency_ms": 11.850036667116608,
+        "threshold": 0.5
+      },
+      "timestamp": "2026-11-11T17:09:39.316994"
+    },
+    {
+      "fold_index": 4,
+      "test_patient": "chb05",
+      "metrics": {
+        "model_name": "VQC",
+        "fold_index": 4,
+        "test_patient": "chb05",
+        "accuracy": 0.4666666666666667,
+        "sensitivity": 0.4827586206896552,
+        "specificity": 0.0,
+        "precision": 0.9333333333333333,
+        "f1_score": 0.6363636363636364,
+        "roc_auc": 0.4051724137931034,
+        "pr_auc": 0.9708465276987348,
+        "confusion_matrix": [
+          [
+            0,
+            2
+          ],
+          [
+            30,
+            28
+          ]
+        ],
+        "n_test": 60,
+        "n_seizure": 58,
+        "n_non_seizure": 2,
+        "training_time_sec": 109.62709530000575,
+        "inference_latency_ms": 8.53860666587328,
+        "threshold": 0.5
+      },
+      "timestamp": "2026-11-11T17:11:29.892222"
+    }
+  ],
+  "final_metrics": {
+    "version": "3.0.0",
+    "experiment_id": "v3_0_0_loso_4q",
+    "created_at": "2026-11-11T17:13:56.384531",
+    "total_training_time_seconds": 709.7501850128174,
+    "patients_trained": [
+      "chb01",
+      "chb02",
+      "chb03",
+      "chb04",
+      "chb05"
+    ],
+    "total_windows": 360,
+    "threshold": 0.5,
+    "evaluation_summary": {
+      "vqc": {
+        "model_name": "VQC",
+        "n_patients": 5,
+        "accuracy": {
+          "mean": 0.49333333333333335,
+          "std": 0.11185307823708346
+        },
+        "sensitivity": {
+          "mean": 0.5794072588471243,
+          "std": 0.11634667728828012
+        },
+        "specificity": {
+          "mean": 0.34719593100398055,
+          "std": 0.21012528769277034
+        },
+        "precision": {
+          "mean": 0.5765464014087145,
+          "std": 0.2377664960216671
+        },
+        "f1_score": {
+          "mean": 0.5459976817353867,
+          "std": 0.12630485001376204
+        },
+        "roc_auc": {
+          "mean": 0.4966098234528129,
+          "std": 0.18510157605187766
+        },
+        "pr_auc": {
+          "mean": 0.6274357551117027,
+          "std": 0.27802909845853324
+        },
+        "avg_training_time_sec": 111.28156457999721,
+        "avg_inference_latency_ms": 8.897766666486861,
+        "per_patient": [
+          {
+            "model_name": "VQC",
+            "fold_index": 0,
+            "test_patient": "chb01",
+            "accuracy": 0.35,
+            "sensitivity": 0.55,
+            "specificity": 0.25,
+            "precision": 0.2682926829268293,
+            "f1_score": 0.36065573770491804,
+            "roc_auc": 0.32375,
+            "pr_auc": 0.26022126382414146,
+            "confusion_matrix": [
+              [
+                20,
+                60
+              ],
+              [
+                18,
+                22
+              ]
+            ],
+            "n_test": 120,
+            "n_seizure": 40,
+            "n_non_seizure": 80,
+            "training_time_sec": 58.46973979996983,
+            "inference_latency_ms": 10.576119999556491,
+            "threshold": 0.5
+          },
+          {
+            "model_name": "VQC",
+            "fold_index": 1,
+            "test_patient": "chb02",
+            "accuracy": 0.5333333333333333,
+            "sensitivity": 0.5365853658536586,
+            "specificity": 0.5263157894736842,
+            "precision": 0.7096774193548387,
+            "f1_score": 0.6111111111111112,
+            "roc_auc": 0.5956354300385109,
+            "pr_auc": 0.7543237863740315,
+            "confusion_matrix": [
+              [
+                10,
+                9
+              ],
+              [
+                19,
+                22
+              ]
+            ],
+            "n_test": 60,
+            "n_seizure": 41,
+            "n_non_seizure": 19,
+            "training_time_sec": 130.22891679999884,
+            "inference_latency_ms": 2.9296633341194442,
+            "threshold": 0.5
+          },
+          {
+            "model_name": "VQC",
+            "fold_index": 2,
+            "test_patient": "chb03",
+            "accuracy": 0.6833333333333333,
+            "sensitivity": 0.8076923076923077,
+            "specificity": 0.5882352941176471,
+            "precision": 0.6,
+            "f1_score": 0.6885245901639345,
+            "roc_auc": 0.8133484162895928,
+            "pr_auc": 0.8128637408129942,
+            "confusion_matrix": [
+              [
+                20,
+                14
+              ],
+              [
+                5,
+                21
+              ]
+            ],
+            "n_test": 60,
+            "n_seizure": 26,
+            "n_non_seizure": 34,
+            "training_time_sec": 123.75409519998357,
+            "inference_latency_ms": 10.594406665768474,
+            "threshold": 0.5
+          },
+          {
+            "model_name": "VQC",
+            "fold_index": 3,
+            "test_patient": "chb04",
+            "accuracy": 0.43333333333333335,
+            "sensitivity": 0.52,
+            "specificity": 0.37142857142857144,
+            "precision": 0.37142857142857144,
+            "f1_score": 0.43333333333333335,
+            "roc_auc": 0.3451428571428572,
+            "pr_auc": 0.33892345684861136,
+            "confusion_matrix": [
+              [
+                13,
+                22
+              ],
+              [
+                12,
+                13
+              ]
+            ],
+            "n_test": 60,
+            "n_seizure": 25,
+            "n_non_seizure": 35,
+            "training_time_sec": 134.32797580002807,
+            "inference_latency_ms": 11.850036667116608,
+            "threshold": 0.5
+          },
+          {
+            "model_name": "VQC",
+            "fold_index": 4,
+            "test_patient": "chb05",
+            "accuracy": 0.4666666666666667,
+            "sensitivity": 0.4827586206896552,
+            "specificity": 0.0,
+            "precision": 0.9333333333333333,
+            "f1_score": 0.6363636363636364,
+            "roc_auc": 0.4051724137931034,
+            "pr_auc": 0.9708465276987348,
+            "confusion_matrix": [
+              [
+                0,
+                2
+              ],
+              [
+                30,
+                28
+              ]
+            ],
+            "n_test": 60,
+            "n_seizure": 58,
+            "n_non_seizure": 2,
+            "training_time_sec": 109.62709530000575,
+            "inference_latency_ms": 8.53860666587328,
+            "threshold": 0.5
+          }
+        ]
+      },
+      "baselines": {
+        "logistic_regression": {
+          "model_name": "logistic_regression",
+          "n_patients": 5,
+          "accuracy": {
+            "mean": 0.7966666666666666,
+            "std": 0.19304576314093674
+          },
+          "sensitivity": {
+            "mean": 0.8246153846153847,
+            "std": 0.31372546699152953
+          },
+          "specificity": {
+            "mean": 0.6713157894736842,
+            "std": 0.2987281442300418
+          },
+          "precision": {
+            "mean": 0.8458748753738783,
+            "std": 0.23334744231973478
+          },
+          "f1_score": {
+            "mean": 0.7539029842166415,
+            "std": 0.26081474496061563
+          },
+          "roc_auc": {
+            "mean": 0.9517434543482644,
+            "std": 0.045880820215303625
+          },
+          "pr_auc": {
+            "mean": 0.9422615783744297,
+            "std": 0.06980103855517758
+          },
+          "avg_training_time_sec": 0.019801559997722505,
+          "avg_inference_latency_ms": 0.004357166471891105,
+          "per_patient": [
+            {
+              "model_name": "logistic_regression",
+              "fold_index": 0,
+              "test_patient": "chb01",
+              "accuracy": 0.48333333333333334,
+              "sensitivity": 1.0,
+              "specificity": 0.225,
+              "precision": 0.39215686274509803,
+              "f1_score": 0.5633802816901409,
+              "roc_auc": 0.8775,
+              "pr_auc": 0.8087433767566132,
+              "confusion_matrix": [
+                [
+                  18,
+                  62
+                ],
+                [
+                  0,
+                  40
+                ]
+              ],
+              "n_test": 120,
+              "n_seizure": 40,
+              "n_non_seizure": 80,
+              "training_time_sec": 0.017423099954612553,
+              "inference_latency_ms": 0.002115833922289312,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "logistic_regression",
+              "fold_index": 1,
+              "test_patient": "chb02",
+              "accuracy": 0.8833333333333333,
+              "sensitivity": 1.0,
+              "specificity": 0.631578947368421,
+              "precision": 0.8541666666666666,
+              "f1_score": 0.9213483146067416,
+              "roc_auc": 0.9242618741976893,
+              "pr_auc": 0.9410842982309697,
+              "confusion_matrix": [
+                [
+                  12,
+                  7
+                ],
+                [
+                  0,
+                  41
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 41,
+              "n_non_seizure": 19,
+              "training_time_sec": 0.009429699974134564,
+              "inference_latency_ms": 0.0029683326526234546,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "logistic_regression",
+              "fold_index": 2,
+              "test_patient": "chb03",
+              "accuracy": 0.9666666666666667,
+              "sensitivity": 0.9230769230769231,
+              "specificity": 1.0,
+              "precision": 1.0,
+              "f1_score": 0.9600000000000001,
+              "roc_auc": 0.9626696832579186,
+              "pr_auc": 0.9698426573426573,
+              "confusion_matrix": [
+                [
+                  34,
+                  0
+                ],
+                [
+                  2,
+                  24
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 26,
+              "n_non_seizure": 34,
+              "training_time_sec": 0.023644800065085292,
+              "inference_latency_ms": 0.004294999719907841,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "logistic_regression",
+              "fold_index": 3,
+              "test_patient": "chb04",
+              "accuracy": 0.6666666666666666,
+              "sensitivity": 0.2,
+              "specificity": 1.0,
+              "precision": 1.0,
+              "f1_score": 0.33333333333333337,
+              "roc_auc": 0.9942857142857143,
+              "pr_auc": 0.9916375595419076,
+              "confusion_matrix": [
+                [
+                  35,
+                  0
+                ],
+                [
+                  20,
+                  5
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 25,
+              "n_non_seizure": 35,
+              "training_time_sec": 0.03234929998870939,
+              "inference_latency_ms": 0.008299999171867967,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "logistic_regression",
+              "fold_index": 4,
+              "test_patient": "chb05",
+              "accuracy": 0.9833333333333333,
+              "sensitivity": 1.0,
+              "specificity": 0.5,
+              "precision": 0.9830508474576272,
+              "f1_score": 0.9914529914529915,
+              "roc_auc": 1.0,
+              "pr_auc": 1.0,
+              "confusion_matrix": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  58
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 58,
+              "n_non_seizure": 2,
+              "training_time_sec": 0.016160900006070733,
+              "inference_latency_ms": 0.0041066668927669525,
+              "threshold": 0.5
+            }
+          ]
+        },
+        "svm": {
+          "model_name": "svm",
+          "n_patients": 5,
+          "accuracy": {
+            "mean": 0.7266666666666666,
+            "std": 0.09580071908799943
+          },
+          "sensitivity": {
+            "mean": 0.7033765931293267,
+            "std": 0.2681540370830931
+          },
+          "specificity": {
+            "mean": 0.664814241486068,
+            "std": 0.30870018409385
+          },
+          "precision": {
+            "mean": 0.8460070479804825,
+            "std": 0.14130751465611976
+          },
+          "f1_score": {
+            "mean": 0.7093111987062867,
+            "std": 0.1401919039742598
+          },
+          "roc_auc": {
+            "mean": 0.7865826301579903,
+            "std": 0.18435041434719646
+          },
+          "pr_auc": {
+            "mean": 0.8730838684660911,
+            "std": 0.15348022762626382
+          },
+          "avg_training_time_sec": 0.013963920040987432,
+          "avg_inference_latency_ms": 0.01846999977715313,
+          "per_patient": [
+            {
+              "model_name": "svm",
+              "fold_index": 0,
+              "test_patient": "chb01",
+              "accuracy": 0.8166666666666667,
+              "sensitivity": 1.0,
+              "specificity": 0.725,
+              "precision": 0.6451612903225806,
+              "f1_score": 0.7843137254901961,
+              "roc_auc": 0.99375,
+              "pr_auc": 0.9887163561076606,
+              "confusion_matrix": [
+                [
+                  58,
+                  22
+                ],
+                [
+                  0,
+                  40
+                ]
+              ],
+              "n_test": 120,
+              "n_seizure": 40,
+              "n_non_seizure": 80,
+              "training_time_sec": 0.013144200085662305,
+              "inference_latency_ms": 0.01981999957934022,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "svm",
+              "fold_index": 1,
+              "test_patient": "chb02",
+              "accuracy": 0.7166666666666667,
+              "sensitivity": 0.975609756097561,
+              "specificity": 0.15789473684210525,
+              "precision": 0.7142857142857143,
+              "f1_score": 0.8247422680412371,
+              "roc_auc": 0.8677792041078306,
+              "pr_auc": 0.9233776516975405,
+              "confusion_matrix": [
+                [
+                  3,
+                  16
+                ],
+                [
+                  1,
+                  40
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 41,
+              "n_non_seizure": 19,
+              "training_time_sec": 0.00569690007250756,
+              "inference_latency_ms": 0.006738334195688367,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "svm",
+              "fold_index": 2,
+              "test_patient": "chb03",
+              "accuracy": 0.8333333333333334,
+              "sensitivity": 0.6923076923076923,
+              "specificity": 0.9411764705882353,
+              "precision": 0.9,
+              "f1_score": 0.7826086956521738,
+              "roc_auc": 0.8970588235294118,
+              "pr_auc": 0.8929635161775892,
+              "confusion_matrix": [
+                [
+                  32,
+                  2
+                ],
+                [
+                  8,
+                  18
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 26,
+              "n_non_seizure": 34,
+              "training_time_sec": 0.017537200008518994,
+              "inference_latency_ms": 0.014954999399681885,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "svm",
+              "fold_index": 3,
+              "test_patient": "chb04",
+              "accuracy": 0.7,
+              "sensitivity": 0.28,
+              "specificity": 1.0,
+              "precision": 1.0,
+              "f1_score": 0.43750000000000006,
+              "roc_auc": 0.4674285714285714,
+              "pr_auc": 0.5749695005637269,
+              "confusion_matrix": [
+                [
+                  35,
+                  0
+                ],
+                [
+                  18,
+                  7
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 25,
+              "n_non_seizure": 35,
+              "training_time_sec": 0.01524160010740161,
+              "inference_latency_ms": 0.04003999832396706,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "svm",
+              "fold_index": 4,
+              "test_patient": "chb05",
+              "accuracy": 0.5666666666666667,
+              "sensitivity": 0.5689655172413793,
+              "specificity": 0.5,
+              "precision": 0.9705882352941176,
+              "f1_score": 0.717391304347826,
+              "roc_auc": 0.7068965517241379,
+              "pr_auc": 0.9853923177839388,
+              "confusion_matrix": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  25,
+                  33
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 58,
+              "n_non_seizure": 2,
+              "training_time_sec": 0.01819969993084669,
+              "inference_latency_ms": 0.01079666738708814,
+              "threshold": 0.5
+            }
+          ]
+        },
+        "random_forest": {
+          "model_name": "random_forest",
+          "n_patients": 5,
+          "accuracy": {
+            "mean": 0.8400000000000001,
+            "std": 0.08730533902472526
+          },
+          "sensitivity": {
+            "mean": 0.8341538461538462,
+            "std": 0.2229620924609298
+          },
+          "specificity": {
+            "mean": 0.7306656346749226,
+            "std": 0.1643353481251277
+          },
+          "precision": {
+            "mean": 0.8384442219638757,
+            "std": 0.15083523914451738
+          },
+          "f1_score": {
+            "mean": 0.8039736992567181,
+            "std": 0.13890557448640578
+          },
+          "roc_auc": {
+            "mean": 0.7639323305509453,
+            "std": 0.20241247534856627
+          },
+          "pr_auc": {
+            "mean": 0.8641031262426452,
+            "std": 0.11269647154870172
+          },
+          "avg_training_time_sec": 0.2201936000259593,
+          "avg_inference_latency_ms": 0.13784816682649154,
+          "per_patient": [
+            {
+              "model_name": "random_forest",
+              "fold_index": 0,
+              "test_patient": "chb01",
+              "accuracy": 0.7833333333333333,
+              "sensitivity": 1.0,
+              "specificity": 0.675,
+              "precision": 0.6060606060606061,
+              "f1_score": 0.7547169811320755,
+              "roc_auc": 0.94875,
+              "pr_auc": 0.8640301016044724,
+              "confusion_matrix": [
+                [
+                  54,
+                  26
+                ],
+                [
+                  0,
+                  40
+                ]
+              ],
+              "n_test": 120,
+              "n_seizure": 40,
+              "n_non_seizure": 80,
+              "training_time_sec": 0.26447679998818785,
+              "inference_latency_ms": 0.07220083304370443,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "random_forest",
+              "fold_index": 1,
+              "test_patient": "chb02",
+              "accuracy": 0.9,
+              "sensitivity": 1.0,
+              "specificity": 0.6842105263157895,
+              "precision": 0.8723404255319149,
+              "f1_score": 0.9318181818181819,
+              "roc_auc": 0.9550706033376124,
+              "pr_auc": 0.974076606470931,
+              "confusion_matrix": [
+                [
+                  13,
+                  6
+                ],
+                [
+                  0,
+                  41
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 41,
+              "n_non_seizure": 19,
+              "training_time_sec": 0.09164809994399548,
+              "inference_latency_ms": 0.06517499956923226,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "random_forest",
+              "fold_index": 2,
+              "test_patient": "chb03",
+              "accuracy": 0.7666666666666667,
+              "sensitivity": 0.7307692307692307,
+              "specificity": 0.7941176470588235,
+              "precision": 0.7307692307692307,
+              "f1_score": 0.7307692307692306,
+              "roc_auc": 0.8789592760180995,
+              "pr_auc": 0.871864448216768,
+              "confusion_matrix": [
+                [
+                  27,
+                  7
+                ],
+                [
+                  7,
+                  19
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 26,
+              "n_non_seizure": 34,
+              "training_time_sec": 0.2148605000693351,
+              "inference_latency_ms": 0.30044166681667167,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "random_forest",
+              "fold_index": 3,
+              "test_patient": "chb04",
+              "accuracy": 0.7666666666666667,
+              "sensitivity": 0.44,
+              "specificity": 1.0,
+              "precision": 1.0,
+              "f1_score": 0.6111111111111112,
+              "roc_auc": 0.5325714285714286,
+              "pr_auc": 0.6562321140994941,
+              "confusion_matrix": [
+                [
+                  35,
+                  0
+                ],
+                [
+                  14,
+                  11
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 25,
+              "n_non_seizure": 35,
+              "training_time_sec": 0.292998900054954,
+              "inference_latency_ms": 0.13201333349570632,
+              "threshold": 0.5
+            },
+            {
+              "model_name": "random_forest",
+              "fold_index": 4,
+              "test_patient": "chb05",
+              "accuracy": 0.9833333333333333,
+              "sensitivity": 1.0,
+              "specificity": 0.5,
+              "precision": 0.9830508474576272,
+              "f1_score": 0.9914529914529915,
+              "roc_auc": 0.5043103448275862,
+              "pr_auc": 0.95431236082156,
+              "confusion_matrix": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  58
+                ]
+              ],
+              "n_test": 60,
+              "n_seizure": 58,
+              "n_non_seizure": 2,
+              "training_time_sec": 0.23698370007332414,
+              "inference_latency_ms": 0.11941000120714307,
+              "threshold": 0.5
+            }
+          ]
+        }
+      }
+    }
+  },
+  "last_updated": "2026-11-20T13:19:32.814986"
+}

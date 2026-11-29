@@ -17,7 +17,7 @@ export const HowItWorks: React.FC = () => {
     },
     {
       num: '03',
-      title: '20 EEG Features',
+      title: '621 EEG Features',
       desc: 'Variance, spectral entropy & wavelet-energy extraction',
       icon: BarChart2,
     },
@@ -54,7 +54,7 @@ export const HowItWorks: React.FC = () => {
             From raw EEG to Quantum-Enhanced Probability Estimates.
           </h2>
           <p className="text-lg text-slate-600 mt-3 font-normal">
-            Every recording follows the same preprocessing and feature pipeline used to train the V1.3.0 model.
+            Every recording follows the same preprocessing and feature pipeline used to train the V2.1.0 model.
           </p>
         </div>
 

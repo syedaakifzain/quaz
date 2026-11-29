@@ -72,7 +72,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
             Analyze an EEG <i>Recording</i>.
           </h2>
           <p className="text-base text-slate-600 mt-2">
-            Upload an EDF recording and let the <i className='text-sky-600 font-bold' >V1.3.0</i> pipeline analyze it for seizure-like activity and generate interpretable probability results.
+            Upload an EDF recording and let the <i className='text-sky-600 font-bold' >V2.1.0</i> pipeline analyze it for seizure-like activity and generate interpretable probability results.
           </p>
         </div>
 
