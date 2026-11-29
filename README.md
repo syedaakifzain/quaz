@@ -288,25 +288,24 @@ flowchart LR
 
 ### Detailed Mathematical Formulations
 
-1. **Spectral Entropy ($SE$)**:
-   Measures spectral flatness and complexity of the EEG power distribution:
-   $$
-   SE = -\sum_{k=1}^K p(f_k) \log_2 p(f_k), \quad p(f_k) = \frac{P(f_k)}{\sum_{j=1}^K P(f_j)}
-   $$
-   where $P(f_k)$ is the Welch Power Spectral Density at bin $f_k$.
+#### 1. Spectral Entropy (SE)
+Measures spectral flatness and complexity of the EEG power distribution:
 
-2. **Petrosian Fractal Dimension ($PFD$)**:
-   Quantifies the rapid waveform morphologic changes during electrographic seizure onset:
-   $$
-   PFD = \frac{\log_{10}(N)}{\log_{10}(N) + \log_{10}\left(\frac{N}{N + 0.4 \cdot N_\Delta}\right)}
-   $$
-   where $N = 512$ samples and $N_\Delta$ represents the total number of sign changes in the first derivative of the signal.
+$$SE = -\sum_{k=1}^K p(f_k) \log_2 p(f_k), \quad p(f_k) = \frac{P(f_k)}{\sum_{j=1}^K P(f_j)}$$
 
-3. **Hjorth Mobility**:
-   Represents the mean frequency of the signal:
-   $$
-   \text{Mobility} = \sqrt{\frac{\operatorname{Var}(x'(t))}{\operatorname{Var}(x(t))}}
-   $$
+where $P(f_k)$ is the Welch Power Spectral Density at frequency bin $f_k$.
+
+#### 2. Petrosian Fractal Dimension (PFD)
+Quantifies the rapid waveform morphologic changes during electrographic seizure onset:
+
+$$PFD = \frac{\log_{10}(N)}{\log_{10}(N) + \log_{10}\left(\frac{N}{N + 0.4 \cdot N_\Delta}\right)}$$
+
+where $N = 512$ samples and $N_\Delta$ represents the total number of sign changes in the first derivative of the signal.
+
+#### 3. Hjorth Mobility
+Represents the mean frequency of the signal:
+
+$$\text{Mobility} = \sqrt{\frac{\operatorname{Var}(x'(t))}{\operatorname{Var}(x(t))}}$$
 
 ---
 
@@ -347,28 +346,26 @@ flowchart LR
 
 ### Mathematical Definitions
 
-1. **Quantum State Preparation**:
-   The 4-dimensional angle-scaled vector $\mathbf{x} \in [0, \pi]^4$ is embedded via the non-linear unitary $U_{\Phi(\mathbf{x})}$:
-   $$
-   U_{\Phi(\mathbf{x})} = \exp\left( i \sum_{j=1}^4 x_j Z_j + i \sum_{j=1}^3 (\pi - x_j)(\pi - x_{j+1}) Z_j Z_{j+1} \right) H^{\otimes 4}
-   $$
+#### 1. Quantum State Preparation
+The 4-dimensional angle-scaled vector $\mathbf{x} \in [0, \pi]^4$ is embedded via the non-linear unitary $U_{\Phi(\mathbf{x})}$:
 
-2. **Parameterized Variational Evolution**:
-   The trainable ansatz $U(\boldsymbol{\theta})$ parameterizes real amplitude rotations:
-   $$
-   U(\boldsymbol{\theta}) = \left(\bigotimes_{j=1}^4 R_y(\theta_{j+4})\right) \left(\prod_{j=1}^3 \text{CNOT}_{j, j+1}\right) \left(\bigotimes_{j=1}^4 R_y(\theta_j)\right)
-   $$
-   where $\boldsymbol{\theta} \in \mathbb{R}^8$ denotes the vector of 8 optimal variational weights.
+$$U_{\Phi(\mathbf{x})} = \exp\left( i \sum_{j=1}^4 x_j Z_j + i \sum_{j=1}^3 (\pi - x_j)(\pi - x_{j+1}) Z_j Z_{j+1} \right) H^{\otimes 4}$$
 
-3. **Measurement Parity Observable**:
-   The binary classification decision uses the bitstring parity operator:
-   $$
-   \hat{\Pi} = \frac{1}{2} \left( I - \bigotimes_{j=0}^3 Z_j \right)
-   $$
-   $$
-   P(\text{Seizure}) = \langle \psi(\mathbf{x}, \boldsymbol{\theta}) | \hat{\Pi} | \psi(\mathbf{x}, \boldsymbol{\theta}) \rangle = \sum_{\substack{b \in \{0,1\}^4 \\ \text{parity}(b) = 1}} \frac{\text{counts}(b)}{S_{\text{shots}}}
-   $$
-   where $S_{\text{shots}} = 256$.
+#### 2. Parameterized Variational Evolution
+The trainable ansatz $U(\boldsymbol{\theta})$ parameterizes real amplitude rotations:
+
+$$U(\boldsymbol{\theta}) = \left(\bigotimes_{j=1}^4 R_y(\theta_{j+4})\right) \left(\prod_{j=1}^3 \text{CNOT}_{j, j+1}\right) \left(\bigotimes_{j=1}^4 R_y(\theta_j)\right)$$
+
+where $\boldsymbol{\theta} \in \mathbb{R}^8$ denotes the vector of 8 optimal variational weights.
+
+#### 3. Measurement Parity Observable
+The binary classification decision uses the bitstring parity operator:
+
+$$\hat{\Pi} = \frac{1}{2} \left( I - \bigotimes_{j=0}^3 Z_j \right)$$
+
+$$P(\text{Seizure}) = \langle \psi(\mathbf{x}, \boldsymbol{\theta}) | \hat{\Pi} | \psi(\mathbf{x}, \boldsymbol{\theta}) \rangle = \sum_{\substack{b \in \{0,1\}^4 \\ \text{parity}(b) = 1}} \frac{\text{counts}(b)}{S_{\text{shots}}}$$
+
+where $S_{\text{shots}} = 256$.
 
 ---
 
