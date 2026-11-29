@@ -251,7 +251,9 @@ flowchart TD
 ```
 
 Each differential derivation is calculated as:
-$$V_{	ext{bipolar}}(t) = V_{	ext{electrode}_A}(t) - V_{	ext{electrode}_B}(t)$$
+$$
+V_{\text{bipolar}}(t) = V_{\text{electrode}_A}(t) - V_{\text{electrode}_B}(t)
+$$
 
 ---
 
@@ -259,7 +261,9 @@ $$V_{	ext{bipolar}}(t) = V_{	ext{electrode}_A}(t) - V_{	ext{electrode}_B}(t)$$
 
 Each 2-second temporal epoch (512 samples sampled at 256 Hz) undergoes rigorous multi-domain feature decomposition across all 23 channels:
 
-$$\mathbf{x} \in \mathbb{R}^{621}, \quad 621 = 23 	ext{ Channels} 	imes 27 	ext{ Features/Channel}$$
+$$
+\mathbf{x} \in \mathbb{R}^{621}, \quad 621 = 23 \text{ Channels} \times 27 \text{ Features/Channel}
+$$
 
 ```mermaid
 flowchart LR
@@ -286,17 +290,23 @@ flowchart LR
 
 1. **Spectral Entropy ($SE$)**:
    Measures spectral flatness and complexity of the EEG power distribution:
-   $$SE = -\sum_{k=1}^K p(f_k) \log_2 p(f_k), \quad p(f_k) = rac{P(f_k)}{\sum_{j=1}^K P(f_j)}$$
+   $$
+   SE = -\sum_{k=1}^K p(f_k) \log_2 p(f_k), \quad p(f_k) = \frac{P(f_k)}{\sum_{j=1}^K P(f_j)}
+   $$
    where $P(f_k)$ is the Welch Power Spectral Density at bin $f_k$.
 
 2. **Petrosian Fractal Dimension ($PFD$)**:
    Quantifies the rapid waveform morphologic changes during electrographic seizure onset:
-   $$PFD = rac{\log_{10}(N)}{\log_{10}(N) + \log_{10}\left(rac{N}{N + 0.4 \cdot N_\Delta}ight)}$$
+   $$
+   PFD = \frac{\log_{10}(N)}{\log_{10}(N) + \log_{10}\left(\frac{N}{N + 0.4 \cdot N_\Delta}\right)}
+   $$
    where $N = 512$ samples and $N_\Delta$ represents the total number of sign changes in the first derivative of the signal.
 
 3. **Hjorth Mobility**:
    Represents the mean frequency of the signal:
-   $$	ext{Mobility} = \sqrt{rac{\operatorname{Var}(x'(t))}{\operatorname{Var}(x(t))}}$$
+   $$
+   \text{Mobility} = \sqrt{\frac{\operatorname{Var}(x'(t))}{\operatorname{Var}(x(t))}}
+   $$
 
 ---
 
@@ -339,18 +349,26 @@ flowchart LR
 
 1. **Quantum State Preparation**:
    The 4-dimensional angle-scaled vector $\mathbf{x} \in [0, \pi]^4$ is embedded via the non-linear unitary $U_{\Phi(\mathbf{x})}$:
-   $$U_{\Phi(\mathbf{x})} = \exp\left( i \sum_{j=1}^4 x_j Z_j + i \sum_{j=1}^3 (\pi - x_j)(\pi - x_{j+1}) Z_j Z_{j+1} ight) H^{\otimes 4}$$
+   $$
+   U_{\Phi(\mathbf{x})} = \exp\left( i \sum_{j=1}^4 x_j Z_j + i \sum_{j=1}^3 (\pi - x_j)(\pi - x_{j+1}) Z_j Z_{j+1} \right) H^{\otimes 4}
+   $$
 
 2. **Parameterized Variational Evolution**:
-   The trainable ansatz $U(oldsymbol{	heta})$ parameterizes real amplitude rotations:
-   $$U(oldsymbol{	heta}) = \left(igotimes_{j=1}^4 R_y(	heta_{j+4})ight) \left(\prod_{j=1}^3 	ext{CNOT}_{j, j+1}ight) \left(igotimes_{j=1}^4 R_y(	heta_j)ight)$$
-   where $oldsymbol{	heta} \in \mathbb{R}^8$ denotes the vector of 8 optimal variational weights.
+   The trainable ansatz $U(\boldsymbol{\theta})$ parameterizes real amplitude rotations:
+   $$
+   U(\boldsymbol{\theta}) = \left(\bigotimes_{j=1}^4 R_y(\theta_{j+4})\right) \left(\prod_{j=1}^3 \text{CNOT}_{j, j+1}\right) \left(\bigotimes_{j=1}^4 R_y(\theta_j)\right)
+   $$
+   where $\boldsymbol{\theta} \in \mathbb{R}^8$ denotes the vector of 8 optimal variational weights.
 
 3. **Measurement Parity Observable**:
    The binary classification decision uses the bitstring parity operator:
-   $$\hat{\Pi} = rac{1}{2} \left( I - igotimes_{j=0}^3 Z_j ight)$$
-   $$P(	ext{Seizure}) = \langle \psi(\mathbf{x}, oldsymbol{	heta}) | \hat{\Pi} | \psi(\mathbf{x}, oldsymbol{	heta}) angle = \sum_{\substack{b \in \{0,1\}^4 \ 	ext{parity}(b) = 1}} rac{	ext{counts}(b)}{S_{	ext{shots}}}$$
-   where $S_{	ext{shots}} = 256$.
+   $$
+   \hat{\Pi} = \frac{1}{2} \left( I - \bigotimes_{j=0}^3 Z_j \right)
+   $$
+   $$
+   P(\text{Seizure}) = \langle \psi(\mathbf{x}, \boldsymbol{\theta}) | \hat{\Pi} | \psi(\mathbf{x}, \boldsymbol{\theta}) \rangle = \sum_{\substack{b \in \{0,1\}^4 \\ \text{parity}(b) = 1}} \frac{\text{counts}(b)}{S_{\text{shots}}}
+   $$
+   where $S_{\text{shots}} = 256$.
 
 ---
 
